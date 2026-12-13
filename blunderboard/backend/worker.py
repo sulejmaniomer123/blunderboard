@@ -8,6 +8,9 @@ import os
 from pathlib import Path
 import sys
 import threading
+import importlib.util
+_library_spec=importlib.util.spec_from_file_location("blunderboard_library",Path(__file__).with_name("library.py"))
+library=importlib.util.module_from_spec(_library_spec);_library_spec.loader.exec_module(library)
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'backend/vendor'))
@@ -125,6 +128,18 @@ def grade(before, after, move, side, legal_count):
 def handle(data, request_id, cancel):
     if cancel.is_set(): return dict(cancelled=True)
     action=data.get('action')
+    if action=='libraryList': return {'games':library.listing()}
+    if action=='libraryRemove': return library.remove(str(data.get('libraryId','')))
+    if action=='librarySave':
+        board=board_for(data)
+        headers=data.get('headers',{})
+        if not isinstance(headers,dict) or len(headers)>100:raise ValueError('Invalid game headers.')
+        headers={str(k)[:100]:str(v)[:2000] for k,v in headers.items()}
+        return library.save({**data,'startFen':board.root().fen(),'moves':[m.uci() for m in board.move_stack],'headers':headers})
+    if action=='libraryGet':
+        entry=library.get(str(data.get('libraryId','')))
+        game=chess.pgn.Game.from_board(board_for(entry));game.headers.update(entry['headers'])
+        return {'game':tree(game),'entry':library.metadata(entry),'annotations':entry.get('annotations',{})}
     if action == 'restore':
         game=chess.pgn.Game.from_board(board_for(data))
         headers=data.get('headers',{})

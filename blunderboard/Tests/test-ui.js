@@ -20,3 +20,12 @@ check('Negative mate shown with correct side',()=>assert.deepEqual(helpers.evalu
 check('Terminal position displays Checkmate',()=>assert.equal(helpers.evaluation({cp:100000,mate:0}).title,'Checkmate'));
 check('Normal evaluation is White-relative',()=>assert.equal(helpers.evaluation({cp:-120,mate:null}).title,'-1.20 · Black is ahead'));
 console.log(count+' UI state checks passed');
+for(const style of ['mono','wood'])for(const symbol of 'KQBNRPkqbnrp')check(style+' sprite '+symbol,()=>{const a=helpers.sprite(symbol,style);assert.equal(a.type,'sprite');assert.equal(a.y,symbol===symbol.toUpperCase()?0:100);assert.ok(a.x>=0&&a.x<=100);assert.ok(a.sheet.endsWith(style+'-pieces.png'));});
+check('classic pieces remain available',()=>assert.equal(helpers.sprite('N','classic').src,'pieces/wn.svg'));
+check('invalid style falls back to classic',()=>assert.equal(helpers.sprite('k','bad').src,'pieces/bk.svg'));
+
+console.log(count+' UI state and sprite checks passed');
+check('review summary separates White and Black',()=>{const s=helpers.reviewSummary({'1':{label:'Best',loss:0},'2':{label:'Blunder',loss:400},'3':{label:'Good',loss:30}},3,'w');assert.equal(s.white.Best,1);assert.equal(s.black.Blunder,1);assert.equal(s.reviewed,3);assert.equal(s.worst.index,2)});
+check('review summary respects Black-to-move FEN',()=>{const s=helpers.reviewSummary({'1':{label:'Mistake',loss:120}},1,'b');assert.equal(s.black.Mistake,1);assert.equal(s.white.Mistake,0)});
+check('partial review count remains honest',()=>assert.equal(helpers.reviewSummary({'1':{label:'Best'}},50).reviewed,1));
+check('summary rejects unknown labels and out-of-range plies',()=>assert.equal(helpers.reviewSummary({'0':{label:'Best'},'9':{label:'Blunder'},'1':{label:'Brilliant'}},2).reviewed,0));

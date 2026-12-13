@@ -1,25 +1,23 @@
-# Blunderboard v0.1.1 — Game-over fixes and new tools
+# Blunderboard v1.0.0 — Game library and review summaries
 
-## Fixed
+## New
 
-- Checkmating a bot now immediately shows a clear win/loss result window.
-- Results remain visible instead of being replaced by automatic-analysis messages.
-- Bot replies arriving after history navigation can no longer alter an earlier position.
-- Finished games no longer show a turn indicator; mate labels and review progress reset correctly.
-- Resignation and draw claims apply only to the latest live position.
+- **Game library:** name and save games locally, search your collection, reopen games with their completed analysis, update a save or create a new copy.
+- **Review summaries:** compare White’s and Black’s move-quality counts and jump to the largest evaluated loss. Partial reviews are clearly labelled.
+- Saved games open in review mode, so an engine does not unexpectedly resume playing.
 
-## Added
+## Included
 
-- Rematch, Review game and Export PGN actions after a game ends.
-- Takebacks, including reopening a checkmated game.
-- Last-game recovery with a Restore game button.
-- Copy FEN and custom FEN position setup.
-- Resume bot after stopping a search or browsing the game history.
+Stockfish 19, God Of Blunder 1234, custom UCI engine loading, local two-player chess, PGN review/export, game-over announcements, takebacks, recovery, FEN tools, selectable piece sprites and board styles.
 
-## Requirements
+## Requirements and downloads
 
-Apple Silicon Mac with macOS 26 or later. Python, Stockfish 19 and God Of Blunder 1234 are included. Multiplayer remains local to one Mac; no online service or game clocks are included.
+Apple Silicon Mac running macOS 26 or later. Python and both built-in engines are bundled.
 
-Extract the Mac App ZIP and open Blunderboard.app. Keep the complete source ZIP and checksums alongside the app in the GitHub release. The app remains ad-hoc signed and is not notarized.
+- **Blunderboard v1.0.0 Mac App.zip:** extract and open the app.
+- **Blunderboard v1.0.0 Complete Source.zip:** application and matching engine source/build inputs.
+- **Blunderboard v1.0.0 SHA256.txt:** checksums.
 
-Export games before replacing v0.1.0; that version did not save recovery data. v0.1.1 keeps one local recovery slot, so export PGNs for permanent storage.
+Games stay on your Mac. The library holds up to 200 games / 32 MiB. Export PGNs for separate backups. Move labels are search-dependent estimates, not an official accuracy score.
+
+This release remains ad-hoc signed and not notarized. Online multiplayer, game clocks, PGN variation editing and automatic updates are not included. Retain the supplied license and artwork notices with redistribution.

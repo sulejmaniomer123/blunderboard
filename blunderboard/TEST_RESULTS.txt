@@ -26,9 +26,21 @@ test_stockfish_handshake (test_backend.Backend.test_stockfish_handshake) ... ok
 test_stockfish_legal (test_backend.Backend.test_stockfish_legal) ... ok
 test_terminal_bot (test_backend.Backend.test_terminal_bot) ... ok
 test_underpromotion (test_backend.Backend.test_underpromotion) ... ok
+test_annotations (test_library.Library.test_annotations) ... ok
+test_atomic_concurrent_saves (test_library.Library.test_atomic_concurrent_saves) ... ok
+test_blank_name (test_library.Library.test_blank_name) ... ok
+test_corrupt_file_preserved (test_library.Library.test_corrupt_file_preserved) ... ok
+test_empty (test_library.Library.test_empty) ... ok
+test_invalid_moves_not_saved (test_library.Library.test_invalid_moves_not_saved) ... ok
+test_missing_id (test_library.Library.test_missing_id) ... ok
+test_permissions (test_library.Library.test_permissions) ... ok
+test_remove (test_library.Library.test_remove) ... ok
+test_save_reopen (test_library.Library.test_save_reopen) ... ok
+test_unknown_annotations_ignored (test_library.Library.test_unknown_annotations_ignored) ... ok
+test_update (test_library.Library.test_update) ... ok
 
 ----------------------------------------------------------------------
-Ran 28 tests in 1.236s
+Ran 40 tests in 1.201s
 
 OK
 PASS: Checkmating the bot announces a human win
@@ -48,4 +60,36 @@ PASS: Negative mate shown with correct side
 PASS: Terminal position displays Checkmate
 PASS: Normal evaluation is White-relative
 16 UI state checks passed
+PASS: mono sprite K
+PASS: mono sprite Q
+PASS: mono sprite B
+PASS: mono sprite N
+PASS: mono sprite R
+PASS: mono sprite P
+PASS: mono sprite k
+PASS: mono sprite q
+PASS: mono sprite b
+PASS: mono sprite n
+PASS: mono sprite r
+PASS: mono sprite p
+PASS: wood sprite K
+PASS: wood sprite Q
+PASS: wood sprite B
+PASS: wood sprite N
+PASS: wood sprite R
+PASS: wood sprite P
+PASS: wood sprite k
+PASS: wood sprite q
+PASS: wood sprite b
+PASS: wood sprite n
+PASS: wood sprite r
+PASS: wood sprite p
+PASS: classic pieces remain available
+PASS: invalid style falls back to classic
+42 UI state and sprite checks passed
+PASS: review summary separates White and Black
+PASS: review summary respects Black-to-move FEN
+PASS: partial review count remains honest
+PASS: summary rejects unknown labels and out-of-range plies
+PASS: front-end saves a named game, reopens its analysis, and displays its review summary.
 PASS: actual move handler opens checkmate dialog, freezes play, saves recovery, reopens on takeback and rejects stale bot replies.

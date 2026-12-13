@@ -40,7 +40,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     let p = Process(); let out = Pipe(), incoming = Pipe()
     p.executableURL = resources.appendingPathComponent("runtime/bin/python3.12")
     p.arguments = ["-u", resources.appendingPathComponent("backend/worker.py").path]
-    p.environment = ["PYTHONHOME":resources.appendingPathComponent("runtime").path, "PYTHONPATH":resources.appendingPathComponent("backend/vendor").path, "PYTHONDONTWRITEBYTECODE":"1", "LANG":"en_US.UTF-8", "PATH":"/usr/bin:/bin:/opt/homebrew/bin", "HOME":NSHomeDirectory(), "TMPDIR":NSTemporaryDirectory()]
+    p.environment = ["BLUNDERBOARD_DATA_DIR":FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent(Bundle.main.bundleIdentifier ?? "dev.blunderboard.mac").path, "PYTHONHOME":resources.appendingPathComponent("runtime").path, "PYTHONPATH":resources.appendingPathComponent("backend/vendor").path, "PYTHONDONTWRITEBYTECODE":"1", "LANG":"en_US.UTF-8", "PATH":"/usr/bin:/bin:/opt/homebrew/bin", "HOME":NSHomeDirectory(), "TMPDIR":NSTemporaryDirectory()]
     p.standardOutput = out; p.standardInput = incoming; p.standardError = FileHandle.standardError
     input = incoming.fileHandleForWriting
     out.fileHandleForReading.readabilityHandler = { [weak self] h in
@@ -105,13 +105,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     decisionHandler(url.isFileURL && url.standardizedFileURL == allowed ? .allow : .cancel)
   }
   func showError(_ text: String) { let alert=NSAlert(); alert.messageText="Blunderboard"; alert.informativeText=text; alert.runModal() }
-  @objc func about() { showError("Blunderboard 0.1.1\nLocal chess, PGN review and UCI engines.\nIncludes Stockfish 19 and God Of Blunder 1234.\nGPL-3.0-or-later; third-party notices are included in the app Resources/Licenses folder.") }
+  @objc func about() { showError("Blunderboard 1.0.0\nLocal chess, PGN review and UCI engines.\nIncludes Stockfish 19 and God Of Blunder 1234.\nGPL-3.0-or-later; third-party notices are included in the app Resources/Licenses folder.") }
   func confirmClose(_ completion: @escaping (Bool)->Void) {
     web.evaluateJavaScript("window.hasUnsavedGame ? window.hasUnsavedGame() : false") { value, error in
       guard (value as? Bool) == true else { completion(true); return }
-      let alert=NSAlert(); alert.messageText="Quit without exporting this game?"
-      alert.informativeText="Games are kept in memory. Choose Cancel and Export PGN to save this game before closing."
-      alert.addButton(withTitle:"Quit without exporting"); alert.addButton(withTitle:"Cancel")
+      let alert=NSAlert(); alert.messageText="Quit with unsaved game changes?"
+      alert.informativeText="Choose Cancel, then Save game to your library or Export PGN to keep these changes. The recovery slot keeps only the latest game."
+      alert.addButton(withTitle:"Quit without saving"); alert.addButton(withTitle:"Cancel")
       completion(alert.runModal() == .alertFirstButtonReturn)
     }
   }
