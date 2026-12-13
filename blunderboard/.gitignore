@@ -1,0 +1,10 @@
+dist/
+.build-cache/
+__pycache__/
+*.pyc
+.DS_Store
+engines/stockfish
+third_party/*.nnue
+*.pgn
+
+.build-stockfish/

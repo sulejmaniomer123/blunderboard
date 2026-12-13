@@ -1,0 +1,28 @@
+{
+  "stockfish": {
+    "version": "19",
+    "binary_origin": "Homebrew stockfish/19 arm64_tahoe bottle.1",
+    "source_url": "https://github.com/official-stockfish/Stockfish/archive/refs/tags/sf_19.tar.gz",
+    "source_sha256": "519b653d0d1ffb96531d982ccbe5c6a19425e8388e0e3c2f70f34b424ab32d76",
+    "network_url": "https://tests.stockfishchess.org/api/nn/nn-1a298aa575a0.nnue",
+    "network_sha256": "1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2",
+    "modifications": "None. Copied engine is signed ad hoc when bundled.",
+    "build": "Homebrew recipe supplied; make -C src profile-build ARCH=apple-silicon; embedded NNUE.",
+    "binary_sha256": "186aaee236524939aeae9d0f0019fbecbfc954c6ed3bdedfb641075b1045d5c0"
+  },
+  "python": {
+    "version": "3.12.16",
+    "origin": "Homebrew Python 3.12.16 arm64 macOS26 framework",
+    "packaging": "Framework library relocated using install_name_tool; system-only extensions retained; site packages removed."
+  },
+  "python_chess": {
+    "version": "1.11.2",
+    "origin": "Existing vendored python-chess",
+    "license": "GPL-3.0-or-later"
+  },
+  "god_of_blunder": {
+    "origin": "Earlier God Of Blunder 1234 engine in this workspace",
+    "license": "GPL-3.0-or-later",
+    "modifications": "None."
+  }
+}

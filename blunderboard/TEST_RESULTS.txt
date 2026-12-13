@@ -1,0 +1,28 @@
+test_analysis (test_backend.Backend) ... ok
+test_bad_engine (test_backend.Backend) ... ok
+test_blunder_legal (test_backend.Backend) ... ok
+test_cancel (test_backend.Backend) ... ok
+test_castling (test_backend.Backend) ... ok
+test_checkmate (test_backend.Backend) ... ok
+test_en_passant (test_backend.Backend) ... ok
+test_export (test_backend.Backend) ... ok
+test_fen_pgn (test_backend.Backend) ... ok
+test_grade_best_forced (test_backend.Backend) ... ok
+test_grade_black (test_backend.Backend) ... ok
+test_grade_white (test_backend.Backend) ... ok
+test_illegal (test_backend.Backend) ... ok
+test_json_transport (test_backend.Backend) ... ok
+test_live_classification (test_backend.Backend) ... ok
+test_mate_explanation (test_backend.Backend) ... ok
+test_move (test_backend.Backend) ... ok
+test_pgn_collection (test_backend.Backend) ... ok
+test_review (test_backend.Backend) ... ok
+test_start (test_backend.Backend) ... ok
+test_stockfish_handshake (test_backend.Backend) ... ok
+test_stockfish_legal (test_backend.Backend) ... ok
+test_underpromotion (test_backend.Backend) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 1.356s
+
+OK
