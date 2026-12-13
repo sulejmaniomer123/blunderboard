@@ -60,6 +60,20 @@ class Backend(unittest.TestCase):
   self.assertEqual(g['label'],'Blunder');self.assertEqual(g['explanation'],'Allows a forced mate in 1.')
  def test_bad_engine(self):
   with self.assertRaises(ValueError):self.run_action('inspect',engine='/this/path/does/not/exist')
+ def test_new_custom_position(self):
+  r=self.run_action('new',startFen='7k/8/5KQ1/8/8/8/8/8 w - - 0 1')
+  self.assertEqual(len(r['nodes'][0]['pieces']),3);self.assertIn('g6g7',r['nodes'][0]['legal'])
+ def test_restore_mated_game(self):
+  r=self.run_action('restore',moves=['f2f3','e7e5','g2g4','d8h4'],headers={'Result':'0-1'})
+  self.assertEqual(r['nodes'][-1]['result'],'0-1');self.assertEqual(r['nodes'][-1]['termination'],'Checkmate')
+ def test_stalemate(self):
+  r=self.run_action('restore',startFen='7k/5Q2/6K1/8/8/8/8/8 b - - 0 1',headers={'Result':'1/2-1/2'})
+  self.assertEqual(r['nodes'][0]['termination'],'Stalemate');self.assertEqual(r['nodes'][0]['result'],'1/2-1/2')
+ def test_terminal_bot(self):
+  r=self.run_action('bot',moves=['f2f3','e7e5','g2g4','d8h4'],engine='blunder')
+  self.assertIsNone(r['move'])
+ def test_invalid_recovery(self):
+  with self.assertRaises(ValueError):self.run_action('restore',moves=['e2e5'])
  def test_json_transport(self):
   p=subprocess.run([sys.executable,str(ROOT/'backend/worker.py')],input=json.dumps({'id':88,'action':'new'})+'\n',text=True,capture_output=True,timeout=15)
   # EOF triggers graceful shutdown; the already started request must still return JSON.

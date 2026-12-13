@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict');
+const helpers=require('../Web/game-state.js');
+let count=0;function check(name,fn){fn();count++;console.log('PASS:',name);}
+const whiteMate={result:'1-0',termination:'Checkmate'},blackMate={result:'0-1',termination:'Checkmate'},ongoing={result:'*'};
+check('Checkmating the bot announces a human win',()=>assert.equal(helpers.conclusion(whiteMate,{}, {live:true,opponent:'blunder',side:'white'}).title,'You won!'));
+check('Bot checkmate announces a human loss',()=>assert.equal(helpers.conclusion(blackMate,{}, {live:true,opponent:'stockfish',side:'white'}).title,'You lost'));
+check('Human playing Black gets correct winner',()=>assert.equal(helpers.conclusion(blackMate,{}, {live:true,opponent:'blunder',side:'black'}).title,'You won!'));
+check('Two-player result names winning colour',()=>assert.equal(helpers.conclusion(whiteMate,{}, {live:true,opponent:'human'}).title,'White wins'));
+check('Stalemate reports a draw',()=>assert.equal(helpers.conclusion({result:'1/2-1/2',termination:'Stalemate'},{}).title,'Game drawn'));
+check('Resignation result is respected at game end',()=>assert.equal(helpers.conclusion(ongoing,{Result:'0-1',Termination:'Resignation'}).reason,'Resignation'));
+check('Browsing an earlier position does not display final result',()=>assert.equal(helpers.conclusion(ongoing,{Result:'1-0'},{atEnd:false}),null));
+check('Unfinished games have no result window',()=>assert.equal(helpers.conclusion(ongoing,{Result:'*'}),null));
+const nodes=[{turn:'white'},{turn:'black'},{turn:'white'},{turn:'black'},{turn:'white'}];
+check('Takeback removes both human and bot moves',()=>assert.equal(helpers.takebackIndex(nodes,4,{live:true,opponent:'blunder',side:'white'}),2));
+check('Takeback while bot thinks removes human move only',()=>assert.equal(helpers.takebackIndex(nodes,3,{live:true,opponent:'blunder',side:'white'}),2));
+check('Takeback for human playing Black preserves first engine move',()=>assert.equal(helpers.takebackIndex(nodes,3,{live:true,opponent:'stockfish',side:'black'}),1));
+check('Local game takeback removes one half-move',()=>assert.equal(helpers.takebackIndex(nodes,4,{live:true,opponent:'human'}),3));
+check('Takeback never goes before start',()=>assert.equal(helpers.takebackIndex(nodes,0,{}),0));
+check('Negative mate shown with correct side',()=>assert.deepEqual(helpers.evaluation({cp:-99999,mate:-2}),{short:'−M2',title:'Black mates in 2'}));
+check('Terminal position displays Checkmate',()=>assert.equal(helpers.evaluation({cp:100000,mate:0}).title,'Checkmate'));
+check('Normal evaluation is White-relative',()=>assert.equal(helpers.evaluation({cp:-120,mate:null}).title,'-1.20 · Black is ahead'));
+console.log(count+' UI state checks passed');

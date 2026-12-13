@@ -125,8 +125,14 @@ def grade(before, after, move, side, legal_count):
 def handle(data, request_id, cancel):
     if cancel.is_set(): return dict(cancelled=True)
     action=data.get('action')
+    if action == 'restore':
+        game=chess.pgn.Game.from_board(board_for(data))
+        headers=data.get('headers',{})
+        if not isinstance(headers,dict): raise ValueError('Invalid recovered headers.')
+        game.headers.update({str(k):str(v) for k,v in headers.items()})
+        return tree(game)
     if action == 'new':
-        return tree(chess.pgn.Game())
+        return tree(chess.pgn.Game.from_board(board_for(data)))
     if action == 'move':
         board=board_for(data)
         move=chess.Move.from_uci(data['move'])

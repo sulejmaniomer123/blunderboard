@@ -1,6 +1,6 @@
 # Blunderboard
 
-A local Mac chess GUI with a playable board, UCI engine opponents, PGN collections and Stockfish move review. Version 0.1.0. GPL-3.0-or-later.
+A local Mac chess GUI with a playable board, UCI engine opponents, PGN collections and Stockfish move review. Version 0.1.1. GPL-3.0-or-later.
 
 ## Requirements and play
 
@@ -9,6 +9,15 @@ The bundled app targets **Apple Silicon and macOS 26 or later**. Its Python runt
 Choose **Person · same Mac**, **Stockfish 19**, **God Of Blunder 1234**, or add an executable UCI engine. Choose your side, then **Start game**. Click a piece and its destination; legal moves are highlighted. Promotions offer queen/rook/bishop/knight. Castling uses the king's destination. En passant, checkmate, stalemate and automatic draws follow standard chess rules. Claim draw becomes available for claimable draws. You can flip the board and play either colour. Games have no clocks in this release; bot time is a search limit, not a game time control. There is no online multiplayer.
 
 **God Of Blunder 1234** is the original deliberately weak UCI engine from the earlier project, not merely a random-move placeholder. Stockfish is the strong built-in bot and always supplies analysis, regardless of the opponent. Bot strength varies with search time; all searches use one thread and up to 64 MB hash per engine. A maximum of two engine jobs run concurrently.
+
+## New in v0.1.1
+
+- Checkmate now opens a clear game-over window showing who won, the reason and result, with Rematch, Review game and Export PGN actions. Resignations, stalemates and other draws use the same result flow. A persistent result remains in the game panel.
+- **Take back** removes one half-move in local/review mode. Against a bot it returns to your previous turn, removing the bot's reply when needed. Taking back after checkmate reopens play.
+- **Restore game** restores the latest local recovery slot after reopening. A new slot is written after moves, imports, results and takebacks. It does not transfer games from v0.1.0, which had no recovery data.
+- **Copy FEN** copies the displayed board position. **Set FEN** validates a standard-chess position and starts against your chosen opponent. Custom-position rematches retain the starting FEN.
+- Browsing history pauses an in-flight bot; stale replies cannot alter the viewed position. Return to the latest move and press **Resume bot** to continue after browsing or Stop.
+- Terminal results are not overwritten by automatic-analysis status messages. Mate evaluations use clearer side-specific wording. New games/imports reset review progress.
 
 ## PGN and review
 
@@ -25,7 +34,7 @@ Move labels compare adjacent White-relative Stockfish evaluations from the mover
 
 These are approximate search-dependent labels, not Chess.com's or Lichess's accuracy formula. Separate searches can disagree; deeper review can change a label. Mate scores are saturated at 100,000 centipawns for comparison and displayed as mate when available. No automatic “brilliant” claims are made. Export PGN includes completed move classifications and evaluation comments. Untouched source variations/NAGs are not retained.
 
-Games are held in memory; **Export PGN before closing**. Engine paths and theme are saved locally. No games are uploaded. The web UI has a restrictive local content policy, no remote dependencies and no local HTTP server. The native bridge accepts local main-frame messages only.
+The latest played or imported game is saved locally for **Restore game** after reopening. Recovery keeps the moves, headers and play setup, but not completed analysis labels. It is a single recovery slot, not a game library; **Export PGN** to keep a permanent copy. Engine paths and theme are saved locally. No games are uploaded. The web UI has a restrictive local content policy, no remote dependencies and no local HTTP server. The native bridge accepts local main-frame messages only.
 
 ## Other engines
 

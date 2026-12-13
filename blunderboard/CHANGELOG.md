@@ -1,3 +1,16 @@
+# 0.1.1
+
+- Fix missing game-over announcement after checkmating a bot; add win/loss/draw window and persistent result summary.
+- Add Rematch, Review game and Export PGN actions to the result window.
+- Fix analysis status overwriting game-over messages and stale bot replies after history navigation.
+- Add Take back, including reopening a finished game and taking back a human/bot turn.
+- Add local last-game recovery and a Restore game control.
+- Add Copy FEN and validated FEN position setup.
+- Add Resume bot after Stop or history browsing.
+- Fix terminal turn indicators, mate display and stale review progress.
+- Restrict resignation/draw claims to the latest live position.
+- Add backend, state-helper and complete front-end move-flow regression checks.
+
 # 0.1.0
 
 - Standalone Apple Silicon Mac app with bundled Python runtime.

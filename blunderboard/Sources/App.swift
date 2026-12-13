@@ -86,6 +86,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         let text = String(data:bytes,encoding:.utf8) ?? String(data:bytes,encoding:.isoLatin1) ?? ""
         deliver(["event":"filePGN","text":text,"name":url.lastPathComponent])
       } catch { showError(error.localizedDescription) }
+    case "copyFEN":
+      if let text = data["text"] as? String { NSPasteboard.general.clearContents(); NSPasteboard.general.setString(text, forType: .string); deliver(["event":"copied"]) }
     case "savePGN":
       let panel = NSSavePanel(); panel.nameFieldStringValue = "Blunderboard-game.pgn"
       guard panel.runModal() == .OK, let url = panel.url, let text = data["text"] as? String else { return }
@@ -103,7 +105,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     decisionHandler(url.isFileURL && url.standardizedFileURL == allowed ? .allow : .cancel)
   }
   func showError(_ text: String) { let alert=NSAlert(); alert.messageText="Blunderboard"; alert.informativeText=text; alert.runModal() }
-  @objc func about() { showError("Blunderboard 0.1.0\nLocal chess, PGN review and UCI engines.\nIncludes Stockfish 19 and God Of Blunder 1234.\nGPL-3.0-or-later; third-party notices are included in the app Resources/Licenses folder.") }
+  @objc func about() { showError("Blunderboard 0.1.1\nLocal chess, PGN review and UCI engines.\nIncludes Stockfish 19 and God Of Blunder 1234.\nGPL-3.0-or-later; third-party notices are included in the app Resources/Licenses folder.") }
   func confirmClose(_ completion: @escaping (Bool)->Void) {
     web.evaluateJavaScript("window.hasUnsavedGame ? window.hasUnsavedGame() : false") { value, error in
       guard (value as? Bool) == true else { completion(true); return }

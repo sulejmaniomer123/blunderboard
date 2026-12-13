@@ -1,28 +1,51 @@
-test_analysis (test_backend.Backend) ... ok
-test_bad_engine (test_backend.Backend) ... ok
-test_blunder_legal (test_backend.Backend) ... ok
-test_cancel (test_backend.Backend) ... ok
-test_castling (test_backend.Backend) ... ok
-test_checkmate (test_backend.Backend) ... ok
-test_en_passant (test_backend.Backend) ... ok
-test_export (test_backend.Backend) ... ok
-test_fen_pgn (test_backend.Backend) ... ok
-test_grade_best_forced (test_backend.Backend) ... ok
-test_grade_black (test_backend.Backend) ... ok
-test_grade_white (test_backend.Backend) ... ok
-test_illegal (test_backend.Backend) ... ok
-test_json_transport (test_backend.Backend) ... ok
-test_live_classification (test_backend.Backend) ... ok
-test_mate_explanation (test_backend.Backend) ... ok
-test_move (test_backend.Backend) ... ok
-test_pgn_collection (test_backend.Backend) ... ok
-test_review (test_backend.Backend) ... ok
-test_start (test_backend.Backend) ... ok
-test_stockfish_handshake (test_backend.Backend) ... ok
-test_stockfish_legal (test_backend.Backend) ... ok
-test_underpromotion (test_backend.Backend) ... ok
+test_analysis (test_backend.Backend.test_analysis) ... ok
+test_bad_engine (test_backend.Backend.test_bad_engine) ... ok
+test_blunder_legal (test_backend.Backend.test_blunder_legal) ... ok
+test_cancel (test_backend.Backend.test_cancel) ... ok
+test_castling (test_backend.Backend.test_castling) ... ok
+test_checkmate (test_backend.Backend.test_checkmate) ... ok
+test_en_passant (test_backend.Backend.test_en_passant) ... ok
+test_export (test_backend.Backend.test_export) ... ok
+test_fen_pgn (test_backend.Backend.test_fen_pgn) ... ok
+test_grade_best_forced (test_backend.Backend.test_grade_best_forced) ... ok
+test_grade_black (test_backend.Backend.test_grade_black) ... ok
+test_grade_white (test_backend.Backend.test_grade_white) ... ok
+test_illegal (test_backend.Backend.test_illegal) ... ok
+test_invalid_recovery (test_backend.Backend.test_invalid_recovery) ... ok
+test_json_transport (test_backend.Backend.test_json_transport) ... ok
+test_live_classification (test_backend.Backend.test_live_classification) ... ok
+test_mate_explanation (test_backend.Backend.test_mate_explanation) ... ok
+test_move (test_backend.Backend.test_move) ... ok
+test_new_custom_position (test_backend.Backend.test_new_custom_position) ... ok
+test_pgn_collection (test_backend.Backend.test_pgn_collection) ... ok
+test_restore_mated_game (test_backend.Backend.test_restore_mated_game) ... ok
+test_review (test_backend.Backend.test_review) ... ok
+test_stalemate (test_backend.Backend.test_stalemate) ... ok
+test_start (test_backend.Backend.test_start) ... ok
+test_stockfish_handshake (test_backend.Backend.test_stockfish_handshake) ... ok
+test_stockfish_legal (test_backend.Backend.test_stockfish_legal) ... ok
+test_terminal_bot (test_backend.Backend.test_terminal_bot) ... ok
+test_underpromotion (test_backend.Backend.test_underpromotion) ... ok
 
 ----------------------------------------------------------------------
-Ran 23 tests in 1.356s
+Ran 28 tests in 1.236s
 
 OK
+PASS: Checkmating the bot announces a human win
+PASS: Bot checkmate announces a human loss
+PASS: Human playing Black gets correct winner
+PASS: Two-player result names winning colour
+PASS: Stalemate reports a draw
+PASS: Resignation result is respected at game end
+PASS: Browsing an earlier position does not display final result
+PASS: Unfinished games have no result window
+PASS: Takeback removes both human and bot moves
+PASS: Takeback while bot thinks removes human move only
+PASS: Takeback for human playing Black preserves first engine move
+PASS: Local game takeback removes one half-move
+PASS: Takeback never goes before start
+PASS: Negative mate shown with correct side
+PASS: Terminal position displays Checkmate
+PASS: Normal evaluation is White-relative
+16 UI state checks passed
+PASS: actual move handler opens checkmate dialog, freezes play, saves recovery, reopens on takeback and rejects stale bot replies.
